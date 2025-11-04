@@ -1,20 +1,26 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { View, StatusBar, StyleSheet } from 'react-native';
 
+// On importe le composant CardList pour afficher la liste des cartes
+import { CardList } from './components/CardList';
+
+
+// C'est le composant principal de l'application : une vue qui contient la liste des cartes
+// La focntion est nommée App et est exportée par défaut
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    // On affiche la vue principale avec le style défini en bas
+    < View style={styles.screen}>
+      {/* On affiche la barre de statut : un composant natif pour gérer la barre de statut du téléphone */}
+      <StatusBar />
+      {/* On affiche la liste */}
+      <CardList />
+    </ View >
   );
 }
 
+
+// On définit les styles pour le composant principal App
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  screen: { flex: 1, backgroundColor: '#f6f7fb' }
 });
